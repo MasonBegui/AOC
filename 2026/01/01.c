@@ -81,7 +81,7 @@ int32_t example1(const char *aocPath) {
   qsort(nums, 1000, sizeof(Entry), compare);
   for (int i = 0; i < 1000; i++) {
     if (nums[i].countValue != 0) {
-      printf("num[%d] = %d\n", nums[i].indexValue, nums[i].countValue);
+      printf("num[%d] = %d,%d\n", i, nums[i].indexValue, nums[i].countValue);
     }
   }
 
