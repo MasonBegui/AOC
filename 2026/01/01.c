@@ -6,6 +6,7 @@
 int32_t example1(const char *aocPath);
 
 int32_t final1(const char *aocPath);
+int32_t run1(const char *aocPath, const char *fileName);
 
 typedef struct
 {
@@ -52,9 +53,8 @@ int main(void)
   return EXIT_SUCCESS;
 }
 
-int32_t example1(const char *aocPath)
+int32_t run1(const char *aocPath, const char *fileName)
 {
-  const char *fileName = "2026/01/example1.in";
   char fullPathBuf[512];
   // in C we need to copy the two pointers into a buffer to construct the full
   // path
@@ -62,14 +62,12 @@ int32_t example1(const char *aocPath)
       snprintf(fullPathBuf, sizeof(fullPathBuf), "%s/%s", aocPath, fileName);
   printf("Read %d bytes: %s\n", written, fullPathBuf);
   FILE *fileptr = fopen(fullPathBuf, "r");
-
   if (fileptr == NULL)
   {
     printf("Cannot find File %s\n", fullPathBuf);
     return 0;
   }
   printf("Found file %s\n", fullPathBuf);
-
   char filebuffer[255];
   Entry nums[1000] = {0}; // we are setting all the indexs to '0'
   while (fgets(filebuffer, 255, fileptr) != NULL)
@@ -92,54 +90,21 @@ int32_t example1(const char *aocPath)
   {
     if (nums[i].countValue != 0)
     {
-      printf("num[%d] = %d,%d\n", i, nums[i].indexValue, nums[i].countValue);
+      // printf("num[%d] = %d,%d\n", i, nums[i].indexValue, nums[i].countValue);
     }
   }
 
   return nums[0].indexValue * nums[1].indexValue * nums[2].indexValue;
 }
 
+int32_t example1(const char *aocPath)
+{
+  const char *fileName = "2026/01/example1.in";
+  return run1(aocPath, fileName);
+}
+
 int32_t final1(const char *aocPath)
 {
   const char *fileName = "2026/01/input.in";
-  char fullPathBuf[512];
-  // in C we need to copy the two pointers into a buffer to construct the full
-  // path
-  int written =
-      snprintf(fullPathBuf, sizeof(fullPathBuf), "%s/%s", aocPath, fileName);
-  printf("Read %d bytes: %s\n", written, fullPathBuf);
-  FILE *fileptr = fopen(fullPathBuf, "r");
-  if (fileptr == NULL)
-  {
-    printf("Cannot find File %s\n", fullPathBuf);
-    return 0;
-  }
-  printf("Found file %s\n", fullPathBuf);
-  char filebuffer[255];
-  Entry nums[1000] = {0}; // we are setting all the indexs to '0'
-  while (fgets(filebuffer, 255, fileptr) != NULL)
-  {
-
-    const int num = atoi(filebuffer);
-    if (num < 0 || num > 1000)
-    {
-      return 0;
-    }
-
-    nums[num].indexValue = num;
-    nums[num].countValue++;
-  }
-
-  fclose(fileptr);
-
-  qsort(nums, 1000, sizeof(Entry), compare);
-  for (int i = 0; i < 1000; i++)
-  {
-    if (nums[i].countValue != 0)
-    {
-      printf("num[%d] = %d,%d\n", i, nums[i].indexValue, nums[i].countValue);
-    }
-  }
-
-  return nums[0].indexValue * nums[1].indexValue * nums[2].indexValue;
+  return run1(aocPath, fileName);
 }
